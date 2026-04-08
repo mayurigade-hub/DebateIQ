@@ -909,3 +909,115 @@ h1, h2, h3, .serif {
 }
 
 /* SPINNER */ .btn-spinner { width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } } .btn-start-debate.loading { opacity: 0.8; cursor: not-allowed; }
+
+/* END BANNER IN CHAT */
+.end-banner {
+  text-align: center;
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  padding: 3rem;
+  border-radius: 28px;
+  margin: 3rem auto;
+  max-width: 600px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  animation: setupFadeIn 0.5s ease-out forwards;
+}
+
+.btn-score {
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  color: white;
+  cursor: none;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  border-radius: 100px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
+  margin-top: 1rem;
+}
+
+.btn-score:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+}
+
+/* FEEDBACK FULL PAGE */
+.feedback-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--secondary);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 2rem;
+  overflow-y: auto;
+  animation: setupFadeIn 0.6s ease-out forwards;
+}
+
+.feedback-card {
+  width: 100%;
+  max-width: 700px;
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  padding: 4rem;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(139, 92, 246, 0.1);
+}
+
+.feedback-card h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.feedback-card .score {
+  font-family: 'DM Serif Display', serif;
+  font-size: 5.5rem;
+  color: var(--primary);
+  line-height: 1;
+  margin: 1.5rem 0;
+  text-shadow: 0 0 40px rgba(139, 92, 246, 0.4);
+}
+
+.feedback-text {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+  margin-bottom: 3.5rem;
+  text-align: left;
+  background: rgba(0,0,0,0.3);
+  padding: 2.5rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.feedback-card button {
+  background: transparent;
+  cursor: none;
+  border: 2px solid var(--primary);
+  color: white;
+  padding: 1.2rem 3.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 100px;
+  transition: all 0.3s ease;
+  font-family: 'Syne', sans-serif;
+}
+
+.feedback-card button:hover {
+  background: var(--primary);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+  transform: translateY(-3px);
+}

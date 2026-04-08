@@ -9,7 +9,7 @@ const port = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-app.get('/api/test', (req, res) => res.json({ status: "Claude Backend Online" }));
+app.get('/api/test', (req, res) => res.json({ status: "OpenRouter Backend Online" }));
 
 app.post('/api/debate', async (req, res) => {
   const { message, topic, side } = req.body;
@@ -21,23 +21,21 @@ User argument: ${message}
 `;
 
   try {
-    const response = await axios.post("https://api.anthropic.com/v1/messages", {
-        model: "claude-3-haiku-20240307",
-        max_tokens: 250,
+    const response = await axios.post("https://openrouter.ai/api/v1/chat/completions", {
+        model: "openai/gpt-3.5-turbo",
         messages: [{ role: "user", content: prompt }]
     }, {
         headers: {
             "Content-Type": "application/json",
-            "x-api-key": process.env.ANTHROPIC_API_KEY,
-            "anthropic-version": "2023-06-01"
+            "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`
         }
     });
 
-    const reply = response.data.content?.[0]?.text || "No response";
+    const reply = response.data.choices?.[0]?.message?.content || "No response";
     res.json({ reply });
   } catch (err) {
-    console.error("Claude Error:", err.response ? err.response.data : err.message);
-    res.status(500).json({ error: "Claude communication failed" });
+    console.error("OpenRouter Error:", err.response ? err.response.data : err.message);
+    res.status(500).json({ error: "AI communication failed" });
   }
 });
 
@@ -49,23 +47,21 @@ STRICT JSON output: { "score": number, "feedback": "string" }
 Match History: ${messages.map(m => `${m.role}: ${m.content}`).join('\n')}`;
 
   try {
-    const response = await axios.post("https://api.anthropic.com/v1/messages", {
-        model: "claude-3-haiku-20240307",
-        max_tokens: 400,
+    const response = await axios.post("https://openrouter.ai/api/v1/chat/completions", {
+        model: "openai/gpt-3.5-turbo",
         messages: [{ role: "user", content: prompt }]
     }, {
         headers: {
             "Content-Type": "application/json",
-            "x-api-key": process.env.ANTHROPIC_API_KEY,
-            "anthropic-version": "2023-06-01"
+            "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`
         }
     });
 
-    const text = response.data.content?.[0]?.text || "{}";
+    const text = response.data.choices?.[0]?.message?.content || "{}";
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     res.json(JSON.parse(jsonMatch ? jsonMatch[0] : text));
   } catch (err) {
-    console.error("Feedback Process Error:", err.message);
+    console.error("Feedback Process Error:", err.response ? err.response.data : err.message);
     res.status(500).json({ error: "Feedback generation failed" });
   }
 });
